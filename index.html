@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fluxo SaaS - Desenvolvimento de sites e dashboards para pequenos negócios.">
+<meta name="theme-color" content="#FF5C00">
+<title>Fluxo SaaS — Soluções Digitais sob Medida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg: #000000;
+--surface: #0a0a0a;
+--card: rgba(255,255,255,0.03);
+--border: rgba(255,255,255,0.08);
+--orange: #FF5C00;
+--orange2: #FF7B1F;
+--glow: rgba(255,92,0,0.4);
+--text: #ffffff;
+--muted: #999999;
+--font-head: 'Space Grotesk', system-ui, sans-serif;
+--font-body: 'Inter', system-ui, sans-serif;
+--transition: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+background: var(--bg);
+color: var(--text);
+font-family: var(--font-body);
+line-height: 1.6;
+overflow-x: hidden;
+-webkit-font-smoothing: antialiased;
+}
+
+/* NOVO: Hero com Background Image (Estilo Squarespace) */
+.hero {
+min-height: 100vh;
+display: flex; 
+flex-direction: column;
+justify-content: center; 
+align-items: center;
+text-align: center;
+padding: 10rem 2rem 6rem;
+position: relative; 
+overflow: hidden;
+isolation: isolate;
+}
+
+/* Imagem de fundo com overlay escuro profundo */
+.hero::before {
+content: '';
+position: absolute;
+inset: 0;
+background-image: 
+linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.95) 100%),
+url('https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=2070&auto=format&fit=crop');
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+z-index: -2;
+}
+
+/* Grain texture sutil por cima da imagem */
+.hero::after {
+content: '';
+position: absolute;
+inset: 0;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+opacity: 0.4;
+pointer-events: none;
+z-index: -1;
+mix-blend-mode: overlay;
+}
+
+/* HEADER - Estilo Glassmorphism Squarespace */
+header {
+position: fixed; 
+top: 0; 
+left: 0; 
+right: 0; 
+z-index: 1000;
+display: flex; 
+align-items: center; 
+justify-content: space-between;
+padding: 0 2.5rem;
+height: 80px;
+background: transparent;
+border-bottom: 1px solid transparent;
+transition: all 0.4s var(--transition);
+}
+
+header.scrolled {
+background: rgba(0,0,0,0.75);
+backdrop-filter: blur(20px) saturate(180%);
+border-bottom: 1px solid var(--border);
+height: 70px;
+}
+
+.logo {
+font-family: var(--font-head);
+font-size: 1.5rem;
+font-weight: 800;
+letter-spacing: -0.02em;
+color: var(--text);
+text-decoration: none;
+display: flex; 
+align-items: center; 
+gap: 0.5rem;
+position: relative;
+z-index: 2;
+text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.logo span { color: var(--orange); }
+
+/* Menu Interativo */
+nav { 
+display: flex; 
+align-items: center; 
+gap: 0.5rem; 
+}
+
+.nav-item {
+padding: 0.6rem 1.2rem;
+font-size: 0.9rem;
+font-weight: 500;
+color: rgba(255,255,255,0.85);
+cursor: pointer;
+border-radius: 8px;
+transition: all 0.3s var(--transition);
+display: flex; 
+align-items: center; 
+gap: 0.4rem;
+background: none; 
+border: none; 
+font-family: inherit;
+position: relative;
+overflow: hidden;
+}
+
+.nav-item::before {
+content: '';
+position: absolute;
+bottom: 0;
+left: 50%;
+width: 0;
+height: 2px;
+background: var(--orange);
+transition: all 0.3s var(--transition);
+transform: translateX(-50%);
+}
+
+.nav-item:hover::before {
+width: 80%;
+}
+
+.nav-item:hover {
+color: var(--text);
+background: rgba(255,255,255,0.05);
+}
+
+.header-cta { 
+display: flex; 
+align-items: center; 
+gap: 1rem; 
+}
+
+.btn-ghost {
+font-size: 0.9rem; 
+font-weight: 500; 
+color: rgba(255,255,255,0.9);
+padding: 0.6rem 1.2rem; 
+border-radius: 8px; 
+border: 1px solid rgba(255,255,255,0.2);
+background: rgba(255,255,255,0.05);
+cursor: pointer; 
+transition: all 0.3s;
+text-decoration: none; 
+backdrop-filter: blur(10px);
+}
+
+.btn-ghost:hover {
+background: rgba(255,255,255,0.1);
+border-color: rgba(255,255,255,0.4);
+transform: translateY(-1px);
+}
+
+.btn-orange {
+font-size: 0.9rem; 
+font-weight: 600;
+padding: 0.7rem 1.5rem; 
+border-radius: 8px;
+background: var(--orange);
+color: #fff; 
+border: none; 
+cursor: pointer;
+transition: all 0.3s; 
+text-decoration: none;
+box-shadow: 0 4px 20px rgba(255,92,0,0.3);
+display: inline-flex; 
+align-items: center; 
+gap: 0.4rem;
+}
+
+.btn-orange:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 30px rgba(255,92,0,0.5);
+background: var(--orange2);
+}
+
+/* HERO CONTENT - Estilo editorial */
+.hero-badge {
+display: inline-flex; 
+align-items: center; 
+gap: 0.6rem;
+background: rgba(255,92,0,0.15);
+border: 1px solid rgba(255,92,0,0.3);
+border-radius: 99px; 
+padding: 0.5rem 1.2rem;
+font-size: 0.8rem; 
+font-weight: 600; 
+color: var(--orange);
+margin-bottom: 2.5rem;
+backdrop-filter: blur(10px);
+letter-spacing: 0.05em;
+text-transform: uppercase;
+}
+
+.hero h1 {
+font-family: var(--font-head);
+font-size: clamp(3rem, 8vw, 6rem);
+font-weight: 800;
+line-height: 1;
+letter-spacing: -0.04em;
+max-width: 1000px;
+margin: 0 auto;
+text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+position: relative;
+}
+
+.hero h1 .grad {
+background: linear-gradient(135deg, #fff 0%, var(--orange) 100%);
+-webkit-background-clip: text; 
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+.hero-sub {
+font-size: clamp(1rem, 1.5vw, 1.25rem);
+color: rgba(255,255,255,0.85); 
+line-height: 1.8; 
+max-width: 600px;
+margin: 2rem auto 0;
+font-weight: 300;
+text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.hero-actions {
+display: flex; 
+gap: 1rem; 
+margin-top: 3rem; 
+flex-wrap: wrap; 
+justify-content: center;
+}
+
+.btn-primary {
+font-family: var(--font-body);
+font-size: 1rem; 
+font-weight: 600;
+padding: 1.1rem 2.5rem; 
+border-radius: 12px;
+background: var(--orange);
+color: #fff; 
+border: none; 
+cursor: pointer;
+transition: all 0.3s; 
+text-decoration: none;
+display: inline-flex; 
+align-items: center; 
+gap: 0.5rem;
+box-shadow: 0 10px 40px rgba(255,92,0,0.4);
+}
+
+.btn-primary:hover {
+transform: translateY(-3px);
+box-shadow: 0 15px 50px rgba(255,92,0,0.6);
+background: var(--orange2);
+}
+
+.btn-secondary {
+font-family: var(--font-body);
+font-size: 1rem; 
+font-weight: 500;
+padding: 1.1rem 2.5rem; 
+border-radius: 12px;
+background: rgba(255,255,255,0.08);
+border: 1px solid rgba(255,255,255,0.3);
+color: var(--text); 
+cursor: pointer;
+transition: all 0.3s; 
+text-decoration: none;
+display: inline-flex; 
+align-items: center; 
+gap: 0.5rem;
+backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+background: rgba(255,255,255,0.15);
+border-color: rgba(255,255,255,0.5);
+transform: translateY(-2px);
+}
+
+.hero-trust {
+margin-top: 4rem;
+display: inline-flex;
+align-items: center;
+gap: 0.8rem;
+padding: 1rem 2rem;
+background: rgba(255,255,255,0.05);
+border: 1px solid rgba(255,255,255,0.1);
+border-radius: 99px;
+font-size: 0.95rem;
+color: rgba(255,255,255,0.8);
+backdrop-filter: blur(10px);
+}
+
+/* SECTIONS */
+section { 
+padding: 8rem 2rem; 
+position: relative; 
+}
+
+.container { 
+max-width: 1200px; 
+margin: 0 auto; 
+}
+
+.section-label {
+font-size: 0.75rem; 
+font-weight: 700; 
+letter-spacing: 0.2em;
+text-transform: uppercase; 
+color: var(--orange); 
+margin-bottom: 1rem;
+display: flex; 
+align-items: center; 
+gap: 0.75rem;
+}
+
+.section-label::before {
+content: ''; 
+display: block;
+width: 30px; 
+height: 1px;
+background: var(--orange);
+}
+
+.section-title {
+font-family: var(--font-head);
+font-size: clamp(2.5rem, 5vw, 4rem);
+font-weight: 800; 
+letter-spacing: -0.03em; 
+line-height: 1.1;
+color: var(--text);
+}
+
+.section-sub {
+font-size: 1.1rem; 
+color: var(--muted); 
+line-height: 1.8; 
+margin-top: 1.25rem;
+max-width: 600px;
+font-weight: 300;
+}
+
+/* SOLUÇÕES - Cards glassmorphism */
+#solutions { 
+background: var(--surface); 
+}
+
+.solutions-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 2rem;
+margin-top: 4rem;
+}
+
+.sol-card {
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 24px;
+padding: 2.5rem;
+transition: all 0.4s var(--transition);
+cursor: pointer;
+position: relative;
+overflow: hidden;
+}
+
+.sol-card::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 2px;
+background: linear-gradient(90deg, transparent, var(--orange), transparent);
+opacity: 0;
+transition: opacity 0.4s;
+}
+
+.sol-card:hover {
+transform: translateY(-8px);
+border-color: rgba(255,92,0,0.3);
+background: rgba(255,255,255,0.05);
+box-shadow: 0 20px 60px -20px rgba(255,92,0,0.2);
+}
+
+.sol-card:hover::before {
+opacity: 1;
+}
+
+.sol-card .icon {
+font-size: 2.5rem;
+margin-bottom: 1.5rem;
+display: block;
+}
+
+.sol-card h3 {
+font-family: var(--font-head);
+font-size: 1.5rem;
+font-weight: 700;
+margin-bottom: 0.75rem;
+}
+
+.sol-card p {
+color: var(--muted);
+line-height: 1.7;
+font-size: 0.95rem;
+}
+
+/* CONTATO */
+#contact {
+background: var(--bg);
+text-align: center;
+position: relative;
+}
+
+#contact::before {
+content: '';
+position: absolute;
+inset: 0;
+background: radial-gradient(circle at 50% 0%, rgba(255,92,0,0.08) 0%, transparent 50%);
+pointer-events: none;
+}
+
+#contact .container {
+position: relative;
+z-index: 1;
+}
+
+.contact-box {
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 32px;
+padding: 3rem;
+max-width: 700px;
+margin: 4rem auto 0;
+backdrop-filter: blur(20px);
+box-shadow: 0 40px 80px -20px rgba(0,0,0,0.5);
+}
+
+.contact-form {
+display: flex;
+gap: 1rem;
+justify-content: center;
+align-items: stretch;
+flex-wrap: wrap;
+margin-bottom: 1.5rem;
+}
+
+.input-group {
+flex: 1;
+min-width: 300px;
+}
+
+.input-group input {
+width: 100%;
+height: 100%;
+padding: 1.2rem 1.5rem;
+background: rgba(0,0,0,0.3);
+border: 1px solid var(--border);
+border-radius: 12px;
+color: var(--text);
+font-family: var(--font-body);
+font-size: 1rem;
+transition: all 0.3s;
+outline: none;
+}
+
+.input-group input:focus {
+border-color: var(--orange);
+box-shadow: 0 0 0 4px rgba(255,92,0,0.1);
+}
+
+.btn-whatsapp-large {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 0.75rem;
+padding: 1.2rem 2.5rem;
+background: #25D366;
+color: #fff;
+border: none;
+border-radius: 12px;
+font-family: var(--font-body);
+font-size: 1rem;
+font-weight: 600;
+cursor: pointer;
+text-decoration: none;
+transition: all 0.3s;
+box-shadow: 0 10px 30px rgba(37,211,102,0.3);
+flex-shrink: 0;
+}
+
+.btn-whatsapp-large:hover {
+transform: translateY(-2px);
+box-shadow: 0 15px 40px rgba(37,211,102,0.4);
+background: #22c35e;
+}
+
+.contact-note {
+font-size: 0.9rem;
+color: var(--muted);
+margin-top: 2rem;
+}
+
+/* FOOTER */
+footer {
+border-top: 1px solid var(--border);
+padding: 4rem 2rem;
+display: flex; 
+justify-content: space-between; 
+align-items: center;
+flex-wrap: wrap; 
+gap: 2rem;
+max-width: 1200px; 
+margin: 0 auto;
+background: var(--bg);
+}
+
+footer p { 
+font-size: 0.9rem; 
+color: var(--muted); 
+margin: 0; 
+}
+
+footer nav { 
+display: flex; 
+gap: 2rem; 
+}
+
+footer a { 
+color: var(--muted); 
+text-decoration: none; 
+font-size: 0.9rem; 
+transition: color 0.3s; 
+}
+
+footer a:hover { 
+color: var(--text); 
+}
+
+/* FLOATING WHATSAPP */
+.wa-float {
+position: fixed; 
+bottom: 2rem; 
+right: 2rem; 
+z-index: 9000;
+display: flex; 
+align-items: center; 
+gap: 0.75rem;
+background: #25D366;
+border-radius: 50px; 
+padding: 1rem 1.8rem;
+box-shadow: 0 10px 30px rgba(37,211,102,0.4);
+text-decoration: none; 
+color: #fff;
+font-size: 0.95rem; 
+font-weight: 600;
+transition: all 0.3s;
+animation: pulse-wa 2s infinite;
+}
+
+@keyframes pulse-wa {
+0%, 100% { box-shadow: 0 10px 30px rgba(37,211,102,0.4); }
+50% { box-shadow: 0 10px 40px rgba(37,211,102,0.6); }
+}
+
+.wa-float:hover {
+transform: translateY(-4px) scale(1.05);
+background: #22c35e;
+}
+
+/* RESPONSIVE */
+@media (max-width: 968px) {
+.hero { padding: 8rem 1.5rem 4rem; }
+header { padding: 0 1.5rem; }
+nav { display: none; }
+.header-cta { margin-left: auto; }
+.solutions-grid { grid-template-columns: 1fr; }
+.contact-box { padding: 2rem; margin: 3rem 1rem 0; }
+.contact-form { flex-direction: column; }
+.input-group { min-width: 100%; }
+.btn-whatsapp-large { width: 100%; }
+footer { flex-direction: column; text-align: center; padding: 3rem 1.5rem; }
+.wa-float { bottom: 1.5rem; right: 1.5rem; }
+}
+
+@media (max-width: 640px) {
+.hero h1 { font-size: 2.5rem; }
+section { padding: 5rem 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+<a href="#" class="logo">Fluxo<span>SaaS</span></a>
+<nav>
+<button class="nav-item" onclick="scrollToSection('solutions')">Soluções</button>
+<button class="nav-item" onclick="scrollToSection('contact')">Contato</button>
+</nav>
+<div class="header-cta">
+<a href="https://wa.me/5511993634841?text=Olá!%20Vim%20pelo%20site." target="_blank" rel="noopener noreferrer" class="btn-ghost">WhatsApp</a>
+<a href="#contact" onclick="event.preventDefault(); scrollToSection('contact')" class="btn-orange">Fazer Orçamento</a>
+</div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+<div class="hero-badge">Agência digital para pequenos negócios</div>
+
+<h1>Criamos sua <span class="grad">presença digital</span><br>como ela merece ser.</h1>
+
+<p class="hero-sub">Sites profissionais e dashboards inteligentes para barbearias, academias, restaurantes e pequenas empresas que querem crescer de verdade.</p>
+
+<div class="hero-actions">
+<a href="https://wa.me/5511993634841?text=Olá!%20Quero%20fazer%20um%20orçamento." target="_blank" rel="noopener noreferrer" class="btn-primary">💬 Fazer orçamento agora</a>
+<a href="#solutions" onclick="event.preventDefault(); scrollToSection('solutions')" class="btn-secondary">Ver soluções ↓</a>
+</div>
+
+<div class="hero-trust">
+<span>💚</span>
+<span>Foco total em <strong>1 cliente satisfeito</strong> por vez</span>
+</div>
+</section>
+
+<section id="solutions">
+<div class="container">
+<div class="section-label">Nossos serviços</div>
+<h2 class="section-title">Tudo que você precisa<br>para vender mais</h2>
+<p class="section-sub">Do primeiro contato ao pós-venda, criamos ferramentas que funcionam enquanto você dorme.</p>
+
+<div class="solutions-grid">
+<div class="sol-card">
+<span class="icon">🎨</span>
+<h3>Identidade Visual</h3>
+<p>Logo profissional, paleta de cores e diretrizes que fazem sua marca ser reconhecida à primeira vista.</p>
+</div>
+
+<div class="sol-card">
+<span class="icon">💻</span>
+<h3>Sites que Convertem</h3>
+<p>Design responsivo, rápido e otimizado para o Google. Seu site trabalhando 24h como seu melhor vendedor.</p>
+</div>
+
+<div class="sol-card">
+<span class="icon">⚡</span>
+<h3>Fluxo Dashboard</h3>
+<p>Controle seus agendamentos, clientes e finanças em um só lugar. Acesso pelo celular, onde você estiver.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<div class="section-label">Vamos conversar</div>
+<h2 class="section-title">Entre em contato<br>conosco</h2>
+<p class="section-sub">Deixe seu email ou fale direto pelo WhatsApp. Respondemos em minutos.</p>
+
+<div class="contact-box">
+<form class="contact-form" onsubmit="event.preventDefault(); handleContact();">
+<div class="input-group">
+<input type="email" id="contactEmail" placeholder="seu@email.com" required aria-label="Seu email">
+</div>
+<button type="submit" class="btn-whatsapp-large">
+<span>💬</span>
+Fazer orçamento no WhatsApp
+</button>
+</form>
+<p class="contact-note">Ou se preferir, <a href="https://wa.me/5511993634841?text=Olá!%20Vim%20pelo%20site." target="_blank" rel="noopener noreferrer" style="color: var(--orange); text-decoration: none;">abra o WhatsApp</a> diretamente.</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<a href="#" class="logo" style="font-size: 1.2rem;">Fluxo<span>SaaS</span></a>
+<p>© 2025 Fluxo SaaS. Todos os direitos reservados.</p>
+<nav>
+<a href="#solutions" onclick="event.preventDefault(); scrollToSection('solutions')">Soluções</a>
+<a href="#contact" onclick="event.preventDefault(); scrollToSection('contact')">Contato</a>
+</nav>
+</footer>
+
+<a href="https://wa.me/5511993634841?text=Olá!%20Vim%20pelo%20site." target="_blank" rel="noopener noreferrer" class="wa-float">
+<span style="font-size: 1.3rem;">💬</span>
+<span>Falar agora</span>
+</a>
+
+<script>
+// Header scroll effect (Squarespace style)
+window.addEventListener('scroll', () => {
+const header = document.getElementById('header');
+if (window.scrollY > 50) {
+header.classList.add('scrolled');
+} else {
+header.classList.remove('scrolled');
+}
+});
+
+function scrollToSection(id) {
+const element = document.getElementById(id);
+if (element) {
+const headerOffset = 80;
+const elementPosition = element.getBoundingClientRect().top;
+const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+element.setAttribute('tabindex', '-1');
+element.focus({preventScroll: true});
+}
+}
+
+function handleContact() {
+const email = document.getElementById('contactEmail').value.trim();
+if (!email || !email.includes('@')) {
+alert('Por favor, insira um email válido.');
+return;
+}
+const message = `Olá! Meu email é ${email} e gostaria de fazer um orçamento.`;
+window.open(`https://wa.me/5511993634841?text=${encodeURIComponent(message)}`, '_blank');
+}
+</script>
+</body>
+</html>
